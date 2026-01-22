@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>BlueNox - Cari Teman</title>
+<style>
+    * {
+        box-sizing: border-box;
+        font-family: Arial, sans-serif;
+    }
+
+    body {
+        margin: 0;
+        background: #0f172a;
+        color: white;
+    }
+
+    .container {
+        display: none;
+        padding: 20px;
+    }
+
+    /* LOGIN */
+    #loginBox {
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .login-card {
+        background: #1e293b;
+        padding: 30px;
+        width: 300px;
+        border-radius: 10px;
+        box-shadow: 0 0 15px rgba(0,0,0,0.5);
+    }
+
+    .login-card h2 {
+        text-align: center;
+        margin-bottom: 20px;
+    }
+
+    input {
+        width: 100%;
+        padding: 10px;
+        margin: 8px 0;
+        border: none;
+        border-radius: 5px;
+    }
+
+    button {
+        width: 100%;
+        padding: 10px;
+        background: #38bdf8;
+        border: none;
+        border-radius: 5px;
+        font-weight: bold;
+        cursor: pointer;
+    }
+
+    button:hover {
+        background: #0ea5e9;
+    }
+
+    /* NAV */
+    nav {
+        background: #020617;
+        padding: 10px;
+        display: flex;
+        justify-content: space-between;
+    }
+
+    nav button {
+        width: auto;
+        padding: 6px 12px;
+        background: #ef4444;
+    }
+
+    /* GALERI */
+    .gallery {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+        gap: 15px;
+        margin-top: 20px;
+    }
+
+    .card {
+        background: #1e293b;
+        padding: 15px;
+        border-radius: 10px;
+        text-align: center;
+    }
+
+    .icon {
+        font-size: 50px;
+    }
+
+    .error {
+        color: #f87171;
+        text-align: center;
+        margin-top: 10px;
+    }
+</style>
+</head>
+<body>
+
+<!-- LOGIN -->
+<div id="loginBox">
+    <div class="login-card">
+        <h2>Login BlueNox</h2>
+        <input type="text" id="username" placeholder="Username">
+        <input type="password" id="password" placeholder="Password">
+        <button onclick="login()">Login</button>
+        <div class="error" id="errorMsg"></div>
+    </div>
+</div>
+
+<!-- HOME -->
+<div id="home" class="container">
+    <nav>
+        <div>👋 Selamat datang, <b>BLUENOX</b></div>
+        <button onclick="logout()">Logout</button>
+    </nav>
+
+    <h2>🏠 Home</h2>
+    <p>Website sederhana untuk mencari teman dan berbagi hal tentang pelajaran.</p>
+
+    <h2>📚 Galeri Pelajaran</h2>
+    <div class="gallery">
+        <div class="card">
+            <div class="icon">📐</div>
+            <p>Matematika</p>
+        </div>
+        <div class="card">
+            <div class="icon">🧪</div>
+            <p>Kimia</p>
+        </div>
+        <div class="card">
+            <div class="icon">🔬</div>
+            <p>Biologi</p>
+        </div>
+        <div class="card">
+            <div class="icon">🌍</div>
+            <p>Geografi</p>
+        </div>
+        <div class="card">
+            <div class="icon">📖</div>
+            <p>Bahasa</p>
+        </div>
+        <div class="card">
+            <div class="icon">💻</div>
+            <p>Informatika</p>
+        </div>
+    </div>
+</div>
+
+<script>
+    const USERNAME = "BLUENOX";
+    const PASSWORD = "321";
+
+    function login() {
+        const user = document.getElementById("username").value;
+        const pass = document.getElementById("password").value;
+        const error = document.getElementById("errorMsg");
+
+        if (user === USERNAME && pass === PASSWORD) {
+            document.getElementById("loginBox").style.display = "none";
+            document.getElementById("home").style.display = "block";
+        } else {
+            error.innerText = "Username atau password salah!";
+        }
+    }
+
+    function logout() {
+        document.getElementById("home").style.display = "none";
+        document.getElementById("loginBox").style.display = "flex";
+        document.getElementById("username").value = "";
+        document.getElementById("password").value = "";
+        document.getElementById("errorMsg").innerText = "";
+    }
+</script>
+
+</body>
+  </html>
